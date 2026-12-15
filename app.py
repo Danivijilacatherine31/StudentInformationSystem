@@ -1,34 +1,48 @@
 
-from flask import Flask,render_template, request,redirect
+from flask import Flask, render_template, request, redirect, url_for
 
 app = Flask(__name__)
 
-students = [
-    {"name":"John","regno":101,"cgpa":8.5},
-    {"name":"Arun","regno":102,"cgpa":9.5}
-]
+# Store student details
+students = []
 
-#create API for root
+# Home page
 @app.route('/')
 def home():
-    return render_template('index.html',students = students)
+    return render_template('index.html', students=students)
 
-@app.route('/addStudent',methods=['POST'])
-def save():
+
+# Add student details
+@app.route('/add', methods=['POST'])
+def add_student():
+
+    name = request.form['name']
+    rollno = request.form['rollno']
+    department = request.form['department']
+    email = request.form['email']
+
     student = {
-        "name":request.form['name'],
-        "regno":request.form['regno'],
-        "cgpa":request.form['cgpa']
+        'name': name,
+        'rollno': rollno,
+        'department': department,
+        'email': email
     }
 
     students.append(student)
-    return redirect('/')
 
-@app.route('/delete/<student_name>')
-def delete(student_name):
-    global students
-    students = [s for s in students if s['name']!= student_name]
-    return redirect('/')
+    return redirect(url_for('home'))
 
+
+# Delete student details
+@app.route('/delete/<int:index>')
+def delete_student(index):
+
+    if 0 <= index < len(students):
+        students.pop(index)
+
+    return redirect(url_for('home'))
+
+
+# Run Flask application
 if __name__ == '__main__':
     app.run(debug=True)

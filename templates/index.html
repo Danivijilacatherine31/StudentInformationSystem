@@ -1,85 +1,124 @@
 
 <!DOCTYPE html>
-<html lang="en">
-
+<html>
 <head>
+    <title>Student Management System</title>
+
     <meta charset="UTF-8">
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Flask Student Application</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
 </head>
 
 <body>
 
-    <div>
-        <h1>Welcome to Student Management System</h1>
+    <div class="container">
 
-        <form action="/addStudent" method="POST">
+        <header>
+            <h1>Student Management System</h1>
+            <p>Manage Student Information Easily</p>
+        </header>
 
-            <label>Name</label>
-            <input type="text" name="name" required>
-            <br><br>
+        <!-- Add Student Form -->
 
-            <label>Regno</label>
-            <input type="text" name="regno" required>
-            <br><br>
+        <section class="form-section">
 
-            <label>CGPA</label>
-            <input type="text" name="cgpa" required>
-            <br><br>
+            <h2>Add New Student</h2>
 
-            <button type="submit">Submit</button>
+            <form action="{{ url_for('add_student') }}" method="POST">
 
-        </form>
+                <input type="text"
+                       name="name"
+                       placeholder="Student Name"
+                       required>
 
-        <hr>
+                <input type="text"
+                       name="rollno"
+                       placeholder="Roll Number"
+                       required>
 
-        <h2>Student Details</h2>
+                <input type="text"
+                       name="department"
+                       placeholder="Department"
+                       required>
 
-        <table border="1" cellpadding="10">
+                <input type="email"
+                       name="email"
+                       placeholder="Email Address"
+                       required>
 
-            <tr>
-                <th>Name</th>
-                <th>Regno</th>
-                <th>CGPA</th>
-                <th>Actions</th>
-            </tr>
+                <button type="submit">Add Student</button>
 
-            <tr>
-                <td>Rahul</td>
-                <td>101</td>
-                <td>8.5</td>
-                <td><a href="/delete/Rahul">Delete</a></td>
-            </tr>
+            </form>
 
-            <tr>
-                <td>Priya</td>
-                <td>102</td>
-                <td>9.2</td>
-                <td><a href="/delete/Priya">Delete</a></td>
-            </tr>
+        </section>
 
-            <tr>
-                <td>Arjun</td>
-                <td>103</td>
-                <td>8.7</td>
-                <td><a href="/delete/Arjun">Delete</a></td>
-            </tr>
+        <!-- Student Details Table -->
 
-            <tr>
-                <td>Sneha</td>
-                <td>104</td>
-                <td>9.0</td>
-                <td><a href="/delete/Sneha">Delete</a></td>
-            </tr>
+        <section class="table-section">
 
-            <tr>
-                <td>Karthik</td>
-                <td>105</td>
-                <td>8.3</td>
-                <td><a href="/delete/Karthik">Delete</a></td>
-            </tr>
+            <h2>Student Details</h2>
 
-        </table>
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>S.No</th>
+                        <th>Name</th>
+                        <th>Roll Number</th>
+                        <th>Department</th>
+                        <th>Email</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for student in students %}
+
+                    <tr>
+
+                        <td>{{ loop.index }}</td>
+
+                        <td>{{ student.name }}</td>
+
+                        <td>{{ student.rollno }}</td>
+
+                        <td>{{ student.department }}</td>
+
+                        <td>{{ student.email }}</td>
+
+                        <td>
+                            <a href="{{ url_for('delete_student', index=loop.index0) }}"
+                               class="delete-btn"
+                               onclick="return confirm('Are you sure you want to delete this student?')">
+                                Delete
+                            </a>
+                        </td>
+
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="6" class="empty">
+                            No student records available.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+        <footer>
+            <p>Student Management System | Flask Web Application</p>
+        </footer>
 
     </div>
 
